@@ -1,0 +1,10 @@
+[package]
+name = "kaggx-pipeline"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+kaggx-core = { path = "../core" }
+polars = { version = "0.46.0", features = ["lazy", "csv", "parquet", "json"] }
+thiserror.workspace = true

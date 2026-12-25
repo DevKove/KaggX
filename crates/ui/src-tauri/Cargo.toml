@@ -1,0 +1,18 @@
+[package]
+name = "kaggx-desktop"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+kaggx-core = { path = "../../core" }
+kaggx-pipeline = { path = "../../pipeline" }
+tauri = { version = "2", features = [] }
+serde.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tauri-plugin-dialog = "2"

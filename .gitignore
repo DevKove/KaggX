@@ -1,0 +1,7 @@
+/target
+/dist
+/crates/ui/dist
+/crates/ui/src-tauri/target
+*.db
+*.db-shm
+*.db-wal

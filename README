@@ -1,1 +1,56 @@
-Bom dia ***
+<p align="center">
+  <strong>KagglePilot</strong>
+</p>
+
+Aplicativo desktop em Rust para acompanhar competições Kaggle com validação confiável, experimentos rastreáveis e submissões explícitas.
+
+## Estado do projeto
+
+Esta versão contém as **fases 1 e 2**:
+
+- workspace Rust com crates `core`, `kaggle`, `pipeline`, `codegen`, `llm` e `ui`;
+- modelo inicial de projetos e tarefas;
+- SQLite com migrações;
+- protótipo visual em Leptos compilado para WebAssembly;
+- integração mínima de comandos Tauri.
+- criação persistente de projetos;
+- registro e importação de arquivos CSV, Parquet e JSON;
+- análise inicial com contagem de linhas, colunas e valores ausentes;
+- seletor nativo de arquivos no Linux e Windows.
+
+## Requisitos
+
+- Rust estável;
+- Node.js e npm;
+- Trunk;
+- dependências nativas do Tauri 2 para o sistema operacional.
+
+No Linux:
+
+```bash
+sudo apt update
+sudo apt install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+```
+
+## Desenvolvimento
+
+```bash
+cargo install trunk tauri-cli --locked
+rustup target add wasm32-unknown-unknown
+
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --check
+
+cd crates/ui/src-tauri
+cargo tauri dev
+```
+
+## Compilar
+
+```bash
+cd crates/ui/src-tauri
+cargo tauri build
+```
+
+Os artefatos são gerados pelo Tauri para o sistema operacional atual.
