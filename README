@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kaggx-banner-dark.svg">
-  <img alt="KagglePilot" src="docs/assets/kaggx-banner-light.svg" width="920">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DevKove/KaggX/main/docs/assets/kaggx-banner-dark.png">
+  <img alt="KagglePilot" src="https://raw.githubusercontent.com/DevKove/KaggX/main/docs/assets/kaggx-banner-light.png" width="920">
 </picture>
 
 </div>
@@ -29,8 +29,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kaggx-workflow-dark.svg">
-  <img alt="Fluxo de trabalho do KagglePilot" src="docs/assets/kaggx-workflow-light.svg" width="920">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DevKove/KaggX/main/docs/assets/kaggx-workflow-dark.png">
+  <img alt="Fluxo de trabalho do KagglePilot" src="https://raw.githubusercontent.com/DevKove/KaggX/main/docs/assets/kaggx-workflow-light.png" width="920">
 </picture>
 
 <br>
