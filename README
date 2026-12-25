@@ -2,199 +2,157 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kaggx-banner-dark.svg">
-  <img alt="KagglePilot - validação, experimentos e submissões" src="docs/assets/kaggx-banner-light.svg" width="920">
+  <img alt="KagglePilot" src="docs/assets/kaggx-banner-light.svg" width="920">
 </picture>
 
-# KagglePilot
-
-**Da competição à submissão, com validação confiável.**
-
-[![Rust](https://img.shields.io/badge/Rust-1.85+-DEA584?logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app/)
-[![Leptos](https://img.shields.io/badge/Leptos-0.8-EF3939)](https://leptos.dev/)
-[![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
-
-[Arquitetura](#-arquitetura) · [Funcionalidades](#-funcionalidades) · [Instalação](#-instalação) · [Desenvolvimento](#-desenvolvimento) · [Roadmap](#-roadmap)
-
 </div>
-
----
-
-## ✨ O que é o KagglePilot
-
-O KagglePilot é um aplicativo desktop que organiza todo o processo de uma competição de machine learning:
-
-```mermaid
-flowchart LR
-    A["🏁 Competição"] --> B["📊 Dados"]
-    B --> C["🧪 Validação"]
-    C --> D["⚙️ Baseline"]
-    D --> E["🚀 Experimentos"]
-    E --> F["📤 Submissão"]
-
-    style A fill:#111827,stroke:#5BE7B0,color:#FFFFFF
-    style B fill:#111827,stroke:#5BE7B0,color:#FFFFFF
-    style C fill:#111827,stroke:#5BE7B0,color:#FFFFFF
-    style D fill:#111827,stroke:#5BE7B0,color:#FFFFFF
-    style E fill:#111827,stroke:#5BE7B0,color:#FFFFFF
-    style F fill:#111827,stroke:#5BE7B0,color:#FFFFFF
-```
-
-> O objetivo não é prometer vitória. É melhorar a qualidade da validação, dos modelos e das decisões — sem esconder resultados reais.
-
-<br>
-
-## 🧭 Funcionalidades
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🗂️ Projetos persistentes</h3>
-      <p>Crie competições com nome, métrica, coluna alvo, hardware e descrição manual.</p>
-    </td>
-    <td width="33%" valign="top">
-      <h3>📥 Importação de dados</h3>
-      <p>Importe arquivos CSV, Parquet, JSON e JSONL por meio do seletor nativo.</p>
-    </td>
-    <td width="33%" valign="top">
-      <h3>🔎 Inspeção inicial</h3>
-      <p>Conte linhas e colunas, identifique tipos e detecte valores ausentes.</p>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🧱 Arquitetura modular</h3>
-      <p>Core, Kaggle, pipeline, codegen, LLM e interface separados em crates.</p>
-    </td>
-    <td valign="top">
-      <h3>🎨 Interface moderna</h3>
-      <p>Tema escuro limpo, layout responsivo e navegação preparada para teclado.</p>
-    </td>
-    <td valign="top">
-      <h3>🔒 Privacidade</h3>
-      <p>Segredos permanecem no cofre do sistema operacional, nunca no código ou logs.</p>
-    </td>
-  </tr>
-</table>
-
-<br>
-
-## 🏗️ Arquitetura
-
-```text
-KaggX
-├── crates/core       Estado compartilhado, projetos e SQLite
-├── crates/kaggle     Integração com a API do Kaggle
-├── crates/pipeline   Polars, análise e tarefas assíncronas
-├── crates/codegen    Scripts Python e notebooks Kaggle
-├── crates/llm        Assistência opcional por provedor ou modelo local
-└── crates/ui
-    ├── src           Frontend Leptos compilado para WebAssembly
-    └── src-tauri     Backend desktop Tauri 2
-```
-
-| Camada | Tecnologia | Responsabilidade |
-|:--|:--|:--|
-| Interface | Tauri 2 + Leptos | Visual desktop em português brasileiro |
-| Aplicação | Rust + Tokio | Coordenação assíncrona sem bloquear a UI |
-| Dados | Polars | Leitura lazy de CSV, Parquet e JSON |
-| Persistência | SQLite + sqlx | Projetos, datasets, tarefas e histórico |
-| Tipos e erros | serde + thiserror | Serialização segura e mensagens claras |
-
-<br>
-
-## 🚀 Instalação
-
-### Pré-requisitos
-
-- Rust estável `1.85+`
-- Node.js `20+`
-- Trunk
-- Dependências nativas do Tauri 2
-
-### Linux
-
-```bash
-sudo apt update
-sudo apt install -y \
-  libgtk-3-dev \
-  libwebkit2gtk-4.1-dev \
-  libappindicator3-dev \
-  librsvg2-dev \
-  patchelf
-
-rustup target add wasm32-unknown-unknown
-cargo install trunk tauri-cli --locked
-```
-
-### Windows
-
-Instale Rust e o Microsoft Visual Studio Build Tools com **Desktop development with C++**. Em seguida:
-
-```powershell
-rustup target add wasm32-unknown-unknown
-cargo install trunk tauri-cli --locked
-```
-
-<br>
-
-## 💻 Desenvolvimento
-
-```bash
-git clone https://github.com/DevKove/KaggX.git
-cd KaggX
-
-# Validar a solução
-cargo fmt --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-
-# Executar o aplicativo desktop
-cd crates/ui/src-tauri
-cargo tauri dev
-```
-
-Os dados locais são armazenados no diretório de dados do aplicativo fornecido pelo sistema operacional.
-
-<br>
-
-## 📦 Compilar instaladores
-
-```bash
-cd crates/ui/src-tauri
-cargo tauri build
-```
-
-Os artefatos são gerados pelo Tauri para o sistema operacional atual.
-
-<br>
-
-## 🗺️ Roadmap
-
-| Fase | Estado | Entrega |
-|:--:|:--:|:--|
-| 1 | ✅ | Arquitetura, modelo de dados e protótipo visual |
-| 2 | ✅ | Projetos, importação e análise inicial de dados |
-| 3 | ⏳ | Motor de tarefas e geração de código tabular |
-| 4 | ⏳ | Execução isolada, experimentos e integração Kaggle |
-| 5 | ⏳ | Tutorial, manual, acabamento e instaladores |
-| 6 | ⏳ | Visão computacional, texto e séries temporais |
-
-<br>
-
-## 🤝 Contribuição
-
-Contribuições são bem-vindas. Antes de enviar uma alteração:
-
-1. Use `cargo fmt --all`
-2. Execute `cargo clippy --workspace --all-targets -- -D warnings`
-3. Execute `cargo test --workspace`
-4. Não registre credenciais, dados privados ou arquivos locais
 
 <br>
 
 <div align="center">
 
-**Feito com Rust, cuidado com validação e respeito às regras das competições Kaggle.**
+# KagglePilot
+
+### Transforme uma competição de Kaggle em decisões acompanháveis.
+
+<sub>Organize dados, valide modelos, preserve experimentos e envie resultados com controle humano.</sub>
+
+<br>
+
+[![Visual](https://img.shields.io/badge/Interface-Leptos%20%2B%20Tauri-111827?style=for-the-badge)](https://tauri.app/)
+[![Linguagem](https://img.shields.io/badge/Linguagem-Rust-DE8B3E?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Dados](https://img.shields.io/badge/Dados-Polars-4F46E5?style=for-the-badge)](https://pola.rs/)
+[![Estado](https://img.shields.io/badge/Estado-SQLite-4EA1D3?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org/)
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kaggx-workflow-dark.svg">
+  <img alt="Fluxo de trabalho do KagglePilot" src="docs/assets/kaggx-workflow-light.svg" width="920">
+</picture>
+
+<br>
+
+## Por que o KagglePilot
+
+Uma competição não deve depender de notas soltas, scripts perdidos ou resultados sem contexto.
+
+O KagglePilot acompanha o trabalho completo — da leitura das regras à escolha da submissão final — mantendo o processo claro, rastreável e responsável.
+
+<br>
+
+<div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧭 Comece sem a planilha virar caos</h3>
+      Concentre competição, hardware, métrica, coluna alvo e arquivos em um único projeto.
+    </td>
+    <td width="50%" valign="top">
+      <h3>📊 Veja os dados antes de modelar</h3>
+      Identifique tipos, ausências e dimensões dos arquivos importados antes do primeiro experimento.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🧪 Confie na validação</h3>
+      Acompanhe folds, métricas, versões e comparações em vez de otimizar apenas o leaderboard público.
+    </td>
+    <td valign="top">
+      <h3>🔐 Preserve seus segredos</h3>
+      Credenciais ficam no cofre do sistema operacional, fora de código, logs e arquivos de projeto.
+    </td>
+  </tr>
+</table>
+
+</div>
+
+<br>
+
+## Acompanhamento completo
+
+Cada projeto avança por uma sequência adaptada ao tipo de problema:
+
+<div align="center">
+
+**Entender** &nbsp;→&nbsp; **Inspecionar** &nbsp;→&nbsp; **Validar** &nbsp;→&nbsp; **Modelar** &nbsp;→&nbsp; **Analisar** &nbsp;→&nbsp; **Submeter**
+
+</div>
+
+O progresso persiste no SQLite. O trabalho pesado é isolado da interface. Nenhuma submissão é enviada sem confirmação explícita.
+
+<br>
+
+## Experiência planejada
+
+<table>
+  <tr>
+    <td width="25%" align="center"><b>Projetos</b><br><sub>Escopo e configuração</sub></td>
+    <td width="25%" align="center"><b>Dados</b><br><sub>Inspeção e perfis</sub></td>
+    <td width="25%" align="center"><b>Tarefas</b><br><sub>Dependências e estado</sub></td>
+    <td width="25%" align="center"><b>Experimentos</b><br><sub>Métricas e comparações</sub></td>
+  </tr>
+</table>
+
+<br>
+
+## Tecnologia
+
+O KagglePilot combina uma interface desktop moderna com ferramentas Rust maduras:
+
+- **Tauri 2** para integração nativa com Windows e Linux
+- **Leptos** para uma interface responsiva compilada em WebAssembly
+- **Tokio** para operações assíncronas
+- **Polars** para leitura eficiente de dados
+- **SQLite** para estado persistente
+- **Serde** e **thiserror** para tipos claros e mensagens úteis
+
+<br>
+
+## Preparar o projeto
+
+Use Rust estável, Node.js, Trunk e as dependências nativas do Tauri 2.
+
+No Linux, instale GTK, WebKitGTK e utilitários de empacotamento por meio do gerenciador da distribuição.
+
+Para executar o aplicativo desktop:
+
+No diretório de desenvolvimento, use **KagglePilot Desktop** para iniciar o Tauri em modo local.
+
+Para compilar instaladores:
+
+Os instaladores são produzidos pelo Tauri a partir do crate desktop do workspace.
+
+<br>
+
+## Estado atual
+
+<table>
+  <tr>
+    <td width="16%" align="center"><b>01</b><br><sub>Arquitetura</sub></td>
+    <td width="16%" align="center"><b>02</b><br><sub>Dados</sub></td>
+    <td width="16%" align="center"><b>03</b><br><sub>Tarefas</sub></td>
+    <td width="16%" align="center"><b>04</b><br><sub>Execução</sub></td>
+    <td width="16%" align="center"><b>05</b><br><sub>Acabamento</sub></td>
+    <td width="16%" align="center"><b>06</b><br><sub>IA aplicada</sub></td>
+  </tr>
+  <tr>
+    <td align="center">Concluído</td>
+    <td align="center">Concluído</td>
+    <td align="center">Próxima fase</td>
+    <td align="center">Planejado</td>
+    <td align="center">Planejado</td>
+    <td align="center">Planejado</td>
+  </tr>
+</table>
+
+<br>
+
+<div align="center">
+
+<sub>Feito para competir melhor — não para confiar cegamente em um número.</sub>
 
 </div>
