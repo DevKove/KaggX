@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EAF0F8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#169C70"/>
+      <stop offset="1" stop-color="#527FD7"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="280" rx="24" fill="url(#bg)" stroke="#DDE5EF"/>
+  <circle cx="795" cy="45" r="140" fill="#169C70" opacity=".07"/>
+  <circle cx="830" cy="230" r="180" fill="#527FD7" opacity=".06"/>
+  <text x="56" y="82" fill="#607087" font-family="Inter,Segoe UI,sans-serif" font-size="16" letter-spacing="3">KAGGLEPILOT</text>
+  <text x="56" y="139" fill="#172033" font-family="Inter,Segoe UI,sans-serif" font-size="42" font-weight="800">Validação antes da vitória.</text>
+  <text x="56" y="181" fill="#526176" font-family="Inter,Segoe UI,sans-serif" font-size="20">Dados claros · Experimentos reais · Submissões deliberadas</text>
+  <rect x="56" y="218" width="410" height="5" rx="2.5" fill="#DDE5EF"/>
+  <rect x="56" y="218" width="330" height="5" rx="2.5" fill="url(#accent)"/>
+  <g transform="translate(680 92)">
+    <rect x="0" y="0" width="162" height="112" rx="16" fill="#FFFFFF" stroke="#CED8E6"/>
+    <rect x="22" y="24" width="118" height="12" rx="6" fill="#E3EAF3"/>
+    <rect x="22" y="48" width="82" height="12" rx="6" fill="#E3EAF3"/>
+    <rect x="22" y="72" width="54" height="12" rx="6" fill="#169C70"/>
+  </g>
+</svg>
